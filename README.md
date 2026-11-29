@@ -20,5 +20,3 @@ dan catatan perkembangan.
 | Child (ListMurid) | ID, nama, jenjang, alamat | Disisipkan di akhir (insert last) |
 | Relasi (ListSesi) | tanggal, jam mulai, durasi, mapel, catatan + pointer tutor & murid | Disisipkan di akhir |
 | BST | key = tarif per jam, berisi pointer ke elemen tutor | Dipakai untuk pencarian rentang tarif |
-
-Diagram:
