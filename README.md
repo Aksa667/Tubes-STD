@@ -4,9 +4,7 @@
 **Kelas:** IF-49-REG11 · Semester Ganjil 2026/2027
 **Model MLL:** MLL-02 (relasi M-N, list parent, child, dan relasi terpisah)
 **Anggota kelompok:**
-1. <Nama> — <NIM>
-2. <Nama> — <NIM>
-3. <Nama> — <NIM>
+1. Goldien Adhiyaksa Hasim Putra - 103012500408
 
 ## Deskripsi
 Program console untuk mencatat les privat antara tutor dan murid. Satu tutor
