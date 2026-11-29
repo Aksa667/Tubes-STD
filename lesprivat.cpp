@@ -2,10 +2,6 @@
 #include <iostream>
 #include "lesprivat.h"
 
-// =====================================================================
-//  ADT MULTI LINKED LIST (MLL-02)
-// =====================================================================
-
 void createListTutor(ListTutor &L) { L.first = NULL; }
 void createListMurid(ListMurid &L) { L.first = NULL; }
 void createListSesi(ListSesi &L)   { L.first = NULL; }
@@ -161,7 +157,6 @@ bool isRelated(const ListSesi &R, ElmTutor *t, ElmMurid *m) {
     return p != NULL;
 }
 
-// True jika p adalah kemunculan pertama pasangan (tutor, murid) dalam R
 bool pertamaKaliPasangan(const ListSesi &R, ElmSesi *p) {
     ElmSesi *q = R.first;
     bool adaSebelumnya = false;
@@ -199,10 +194,6 @@ int jumlahTutorDariMurid(const ListSesi &R, ElmMurid *m) {
     return hasil;
 }
 
-// =====================================================================
-//  ADT BINARY SEARCH TREE (key = tarif)
-// =====================================================================
-
 NodeBST* buatNodeBST(int key, ElmTutor *t) {
     NodeBST *n = new NodeBST;
     n->key = key;
@@ -218,7 +209,7 @@ void insertBST(NodeBST *&root, int key, ElmTutor *t) {
     } else if (key < root->key) {
         insertBST(root->left, key, t);
     } else {
-        insertBST(root->right, key, t);   // key sama (kembar) -> kanan
+        insertBST(root->right, key, t);  
     }
 }
 
@@ -247,22 +238,21 @@ void deleteBST(NodeBST *&root, int key, ElmTutor *t) {
     if (key < root->key) {
         deleteBST(root->left, key, t);
     } else if (key > root->key || root->tutor != t) {
-        // key sama tetapi bukan node target: target (jika ada) berada di kanan
         deleteBST(root->right, key, t);
     } else {
-        if (root->left == NULL && root->right == NULL) {          // kasus daun
+        if (root->left == NULL && root->right == NULL) {          
             delete root;
             root = NULL;
-        } else if (root->left == NULL) {                          // satu anak (kanan)
+        } else if (root->left == NULL) {                         
             NodeBST *tmp = root;
             root = root->right;
             delete tmp;
-        } else if (root->right == NULL) {                         // satu anak (kiri)
+        } else if (root->right == NULL) {                        
             NodeBST *tmp = root;
             root = root->left;
             delete tmp;
-        } else {                                                  // dua anak
-            NodeBST *suc = minBST(root->right);                   // successor in-order
+        } else {                                                 
+            NodeBST *suc = minBST(root->right);                   
             int keySuc = suc->key;
             ElmTutor *tSuc = suc->tutor;
             root->key = keySuc;
@@ -334,10 +324,6 @@ void hapusSemuaBST(NodeBST *&root) {
     root = NULL;
 }
 
-// =====================================================================
-//  SUBPROGRAM SISTEM LES PRIVAT
-// =====================================================================
-
 std::string pesanStatus(int kode) {
     if (kode == SUKSES) return "Berhasil.";
     if (kode == ERR_TUTOR_TIDAK_ADA) return "Gagal: tutor tidak ditemukan.";
@@ -387,7 +373,7 @@ void muatDataContoh(Sistem &sys) {
     Tutor t1 = {"T01", "Andi Pratama", "Matematika", 75000};
     Tutor t2 = {"T02", "Sinta Dewi", "Bahasa Inggris", 60000};
     Tutor t3 = {"T03", "Budi Santoso", "Fisika", 90000};
-    Tutor t4 = {"T04", "Rina Marlina", "Matematika", 60000};   // tarif kembar dengan T02
+    Tutor t4 = {"T04", "Rina Marlina", "Matematika", 60000};  
     tambahTutor(sys, t1);
     tambahTutor(sys, t2);
     tambahTutor(sys, t3);
@@ -411,8 +397,6 @@ void muatDataContoh(Sistem &sys) {
     jadwalkanSesi(sys, "T03", "M03", 20261210, 14, 2, "Gerak lurus");
     jadwalkanSesi(sys, "T04", "M04", 20261215, 10, 2, "Limit fungsi");
 }
-
-// ----- Operasi umum -----
 
 int tambahTutor(Sistem &sys, const Tutor &t) {
     if (t.id.empty() || t.tarif < 0) return ERR_INPUT_TIDAK_VALID;
@@ -464,7 +448,6 @@ int hapusMurid(Sistem &sys, const std::string &idMurid) {
     return SUKSES;
 }
 
-// Cek bentrok: apakah interval jam sesi baru beririsan dengan sesi tutor pada tanggal sama
 static bool cekBentrokTutor(const ListSesi &R, ElmTutor *t, int tanggal, int jamMulai, int durasi) {
     ElmSesi *p = R.first;
     bool bentrok = false;
@@ -571,8 +554,6 @@ void tampilMuridBeserta(const Sistem &sys) {
     }
 }
 
-// ----- Fungsionalitas khusus topik -----
-
 void cariTutorMapelRentang(const Sistem &sys, const std::string &mapel, int tarifMin, int tarifMax) {
     int jumlah = 0;
     std::cout << "Tutor " << mapel << " dengan tarif Rp " << tarifMin
@@ -603,7 +584,6 @@ int tampilBiayaBulanan(const Sistem &sys, const std::string &idMurid, int yyyymm
     return SUKSES;
 }
 
-// Total jam mengajar tutor t
 static int hitungJamTutor(const ListSesi &R, ElmTutor *t) {
     int total = 0;
     ElmSesi *p = R.first;
@@ -616,7 +596,6 @@ static int hitungJamTutor(const ListSesi &R, ElmTutor *t) {
     return total;
 }
 
-// Jumlah sesi dengan mata pelajaran tertentu
 static int hitungSesiMapel(const ListSesi &R, const std::string &mapel) {
     int total = 0;
     ElmSesi *p = R.first;
