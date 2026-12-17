@@ -1,7 +1,6 @@
 #include <iostream>
 #include "lesprivat.h"
 
-// Membaca bilangan bulat; mengembalikan -1 jika input tidak valid
 static int bacaInt(const std::string &pesan) {
     std::cout << pesan;
     int x = 0;
