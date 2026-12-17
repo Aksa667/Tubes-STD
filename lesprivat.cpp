@@ -47,12 +47,30 @@ void insertLastMurid(ListMurid &L, ElmMurid *p) {
     }
 }
 
-void insertLastSesi(ListSesi &L, ElmSesi *p) {
+// Insert after: sesi baru disisipkan tepat setelah sesi terakhir milik
+// tutor yang sama, sehingga sesi-sesi satu tutor berkelompok berdampingan.
+// Jika tutor tersebut belum punya sesi, sesi ditaruh di akhir list.
+void insertAfterSesi(ListSesi &L, ElmSesi *p) {
     p->next = NULL;
     if (L.first == NULL) {
         L.first = p;
+        return;
+    }
+
+    ElmSesi *acuan = NULL;
+    ElmSesi *q = L.first;
+    while (q != NULL) {
+        if (q->tutor == p->tutor) {
+            acuan = q;
+        }
+        q = q->next;
+    }
+
+    if (acuan != NULL) {
+        p->next = acuan->next;
+        acuan->next = p;
     } else {
-        ElmSesi *q = L.first;
+        q = L.first;
         while (q->next != NULL) {
             q = q->next;
         }
@@ -209,7 +227,7 @@ void insertBST(NodeBST *&root, int key, ElmTutor *t) {
     } else if (key < root->key) {
         insertBST(root->left, key, t);
     } else {
-        insertBST(root->right, key, t);  
+        insertBST(root->right, key, t);
     }
 }
 
@@ -240,19 +258,19 @@ void deleteBST(NodeBST *&root, int key, ElmTutor *t) {
     } else if (key > root->key || root->tutor != t) {
         deleteBST(root->right, key, t);
     } else {
-        if (root->left == NULL && root->right == NULL) {          
+        if (root->left == NULL && root->right == NULL) {
             delete root;
             root = NULL;
-        } else if (root->left == NULL) {                         
+        } else if (root->left == NULL) {
             NodeBST *tmp = root;
             root = root->right;
             delete tmp;
-        } else if (root->right == NULL) {                        
+        } else if (root->right == NULL) {
             NodeBST *tmp = root;
             root = root->left;
             delete tmp;
-        } else {                                                 
-            NodeBST *suc = minBST(root->right);                   
+        } else {
+            NodeBST *suc = minBST(root->right);
             int keySuc = suc->key;
             ElmTutor *tSuc = suc->tutor;
             root->key = keySuc;
@@ -373,7 +391,7 @@ void muatDataContoh(Sistem &sys) {
     Tutor t1 = {"T01", "Andi Pratama", "Matematika", 75000};
     Tutor t2 = {"T02", "Sinta Dewi", "Bahasa Inggris", 60000};
     Tutor t3 = {"T03", "Budi Santoso", "Fisika", 90000};
-    Tutor t4 = {"T04", "Rina Marlina", "Matematika", 60000};  
+    Tutor t4 = {"T04", "Rina Marlina", "Matematika", 60000};
     tambahTutor(sys, t1);
     tambahTutor(sys, t2);
     tambahTutor(sys, t3);
@@ -397,6 +415,7 @@ void muatDataContoh(Sistem &sys) {
     jadwalkanSesi(sys, "T03", "M03", 20261210, 14, 2, "Gerak lurus");
     jadwalkanSesi(sys, "T04", "M04", 20261215, 10, 2, "Limit fungsi");
 }
+
 
 int tambahTutor(Sistem &sys, const Tutor &t) {
     if (t.id.empty() || t.tarif < 0) return ERR_INPUT_TIDAK_VALID;
@@ -485,7 +504,7 @@ int jadwalkanSesi(Sistem &sys, const std::string &idTutor, const std::string &id
     s.durasi = durasi;
     s.mapel = t->info.mapel;
     s.catatan = catatan;
-    insertLastSesi(sys.sesi, newElmSesi(s, t, m));
+    insertAfterSesi(sys.sesi, newElmSesi(s, t, m));
     return SUKSES;
 }
 
