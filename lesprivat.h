@@ -78,7 +78,7 @@ ElmSesi*  newElmSesi(const Sesi &s, ElmTutor *t, ElmMurid *m);
 
 void insertFirstTutor(ListTutor &L, ElmTutor *p);
 void insertLastMurid(ListMurid &L, ElmMurid *p);
-void insertLastSesi(ListSesi &L, ElmSesi *p);
+void insertAfterSesi(ListSesi &L, ElmSesi *p);
 
 void deleteTutor(ListTutor &L, ElmTutor *p);
 void deleteMurid(ListMurid &L, ElmMurid *p);
